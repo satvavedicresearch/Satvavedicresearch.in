@@ -583,4 +583,97 @@
             <div class="field">
               <label for="dob">Date of Birth *</label>
               <input type="date" id="dob" required />
-            </d
+            </d>
+                <div class="field">
+              <label for="tob">Time of Birth (with AM/PM) *</label>
+              <input type="time" id="tob" required />
+            </div>
+
+            <div class="field">
+              <label for="pob">Place of Birth (City, State/Country) *</label>
+              <input type="text" id="pob" required placeholder="e.g., Hyderabad, India" />
+            </div>
+
+            <div class="field full">
+              <label for="location">Current Country *</label>
+              <input type="text" id="location" required placeholder="e.g., India / USA" />
+            </div>
+
+            <div class="field full">
+              <label for="questions">Your Questions / Partner Details</label>
+              <textarea id="questions" placeholder="Share your questions here (for synastry or relationship checks, include your partner's Date, Time, and Place of Birth)."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">Continue on WhatsApp →</button>
+          <p class="form-note">No payment is charged on this page. Slots are confirmed manually via WhatsApp (UPI for India; bank/international transfer for abroad).</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="socials">
+        <a href="https://wa.me/919346593713" target="_blank" rel="noopener">WhatsApp (+91 93465 93713)</a>
+        <a href="https://instagram.com/satvavedicresearch" target="_blank" rel="noopener">Instagram (@satvavedicresearch)</a>
+        <a href="#offerings">Offerings</a>
+        <a href="#booking">Book Reading</a>
+      </div>
+      <p>© 2026 Satva Vedic Research • Vedic Astrology Consultations Worldwide</p>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "919346593713";
+
+    let currentCurrency = "INR";
+
+    function setCurrency(currency) {
+      currentCurrency = currency;
+      document.getElementById("btn-inr").classList.toggle("active", currency === "INR");
+      document.getElementById("btn-usd").classList.toggle("active", currency === "USD");
+
+      document.querySelectorAll(".price").forEach((el) => {
+        el.textContent = currency === "INR" ? el.dataset.inr : el.dataset.usd;
+      });
+
+      document.querySelectorAll(".delivery-meta").forEach((el) => {
+        el.textContent = currency === "INR" ? el.dataset.inr : el.dataset.usd;
+      });
+    }
+
+    function selectService(serviceName) {
+      document.getElementById("service").value = serviceName;
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function sendToWhatsApp(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const service = document.getElementById("service").value;
+      const speed = document.getElementById("speed").value;
+      const dob = document.getElementById("dob").value;
+      const tob = document.getElementById("tob").value;
+      const pob = document.getElementById("pob").value.trim();
+      const location = document.getElementById("location").value.trim();
+      const questions = document.getElementById("questions").value.trim() || "None specified";
+
+      const message =
+        `Namaste Rohit,\n\nI would like to book a consultation with Satva Vedic Research.\n\n` +
+        `*Service:* ${service}\n` +
+        `*Delivery:* ${speed} (${currentCurrency})\n` +
+        `*Name:* ${name}\n` +
+        `*Date of Birth:* ${dob}\n` +
+        `*Time of Birth:* ${tob}\n` +
+        `*Place of Birth:* ${pob}\n` +
+        `*Current Country:* ${location}\n` +
+        `*Questions / Partner Details:* ${questions}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>
