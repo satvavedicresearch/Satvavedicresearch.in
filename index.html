@@ -6,7 +6,7 @@
   <title>Satva Vedic Research — Vedic Astrology Consultations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0f0e13;
@@ -26,7 +26,7 @@
       font-family: 'Inter', sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -39,16 +39,17 @@
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
+    /* Header & 3-Line Menu */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(15, 14, 19, 0.92);
+      z-index: 100;
+      background: rgba(15, 14, 19, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -64,31 +65,77 @@
       font-size: 1.55rem;
       font-weight: 700;
       color: var(--gold-soft);
+      cursor: pointer;
     }
 
-    nav {
+    .menu-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
       display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 0.9rem;
-      color: var(--muted);
+      flex-direction: column;
+      gap: 5px;
     }
 
-    nav a:hover { color: var(--gold-soft); }
-
-    @media (max-width: 640px) {
-      nav a.hide-mobile { display: none; }
+    .menu-btn span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--gold-soft);
+      border-radius: 2px;
     }
 
+    /* Slide-down / Drawer Nav */
+    .nav-drawer {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+    }
+
+    .nav-drawer.open {
+      display: block;
+    }
+
+    .nav-drawer a {
+      display: block;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: var(--text);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+    }
+
+    .nav-drawer a:last-child { border-bottom: none; }
+    .nav-drawer a:hover, .nav-drawer a.active {
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-soft);
+    }
+
+    /* Page Views */
+    .page-view {
+      display: none;
+      min-height: 75vh;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* Buttons */
     .btn {
       display: inline-block;
-      padding: 12px 26px;
-      border-radius: 6px;
-      font-size: 0.92rem;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-size: 0.94rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
       border: 1px solid transparent;
+      text-align: center;
     }
 
     .btn-gold { background: var(--gold); color: #121016; }
@@ -96,10 +143,11 @@
     .btn-outline { border-color: var(--border); color: var(--text); background: transparent; }
     .btn-outline:hover { border-color: var(--gold); color: var(--gold-soft); }
 
+    /* Hero */
     .hero {
-      padding: 84px 0 64px;
+      padding: 88px 0 70px;
       text-align: center;
-      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.1), transparent 60%);
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.11), transparent 60%);
     }
 
     .eyebrow {
@@ -124,26 +172,9 @@
 
     .hero p {
       color: var(--muted);
-      max-width: 640px;
-      margin: 0 auto 30px;
-      font-size: 1.02rem;
-    }
-
-    .stats {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 28px;
+      max-width: 620px;
       margin: 0 auto 32px;
-      font-size: 0.9rem;
-      color: var(--gold-soft);
-    }
-
-    .stats span {
-      padding: 6px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      font-size: 1.02rem;
     }
 
     .hero-actions {
@@ -153,57 +184,25 @@
       gap: 14px;
     }
 
-    section { padding: 68px 0; }
+    section { padding: 64px 0; }
 
     .section-head {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 42px;
+      max-width: 660px;
+      margin: 0 auto 40px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.7rem);
       margin-bottom: 10px;
       color: var(--gold-soft);
     }
 
     .section-head p { color: var(--muted); font-size: 0.96rem; }
 
-    .category-label {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      color: var(--gold-soft);
-      margin: 38px 0 18px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .currency-toggle {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px;
-      margin-top: 22px;
-    }
-
-    .currency-toggle button {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .currency-toggle button.active { background: var(--gold); color: #121016; }
-
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 22px;
     }
 
@@ -215,10 +214,23 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .icon-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin: 0 auto 16px;
+    }
+
+    .card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
 
     .card .tag {
       font-size: 0.72rem;
@@ -229,12 +241,9 @@
       display: block;
     }
 
-    .card h3 { font-size: 1.5rem; margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: 0.91rem; margin-bottom: 18px; }
-
     .card .features {
       list-style: none;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       font-size: 0.86rem;
       color: #d6d0c4;
     }
@@ -263,6 +272,39 @@
 
     .price { font-size: 1.35rem; font-weight: 600; color: var(--gold-soft); }
 
+    .category-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: var(--gold-soft);
+      margin: 36px 0 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Currency Toggle */
+    .currency-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      margin-top: 20px;
+    }
+
+    .currency-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .currency-toggle button.active { background: var(--gold); color: #121016; }
+
+    /* Quote / Testimonials */
     .quote-card {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -270,33 +312,136 @@
       padding: 24px;
     }
 
-    .quote-card p { font-size: 0.93rem; color: #e6e0d4; font-style: italic; margin-bottom: 14px; }
+    .quote-card p { font-size: 0.94rem; color: #e6e0d4; font-style: italic; margin-bottom: 14px; }
     .quote-meta { font-size: 0.82rem; color: var(--gold-soft); font-weight: 500; }
     .quote-meta span { display: block; color: var(--muted); font-weight: 400; font-size: 0.78rem; }
 
+    /* CTA Boxes */
+    .cta-box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 46px 28px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.9rem, 3.8vw, 2.5rem);
+      color: var(--gold-soft);
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 26px;
+      font-size: 0.96rem;
+    }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .cta-stack .btn { width: 100%; }
+
+    /* Philosophy Quote Box */
+    .philosophy-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 30px 26px;
+      margin: 28px 0;
+    }
+
+    .philosophy-box h3 {
+      font-size: 1.55rem;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+    }
+
+    .astro-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--gold-soft);
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Info Strip */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .info-card h4 { color: var(--gold-soft); font-size: 0.95rem; margin: 6px 0; }
+    .info-card p { color: var(--muted); font-size: 0.84rem; margin: 0; }
+
+    /* FAQ */
+    .faq-cat {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      color: var(--gold-soft);
+      margin: 28px 0 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    summary { font-weight: 500; color: var(--gold-soft); font-size: 0.95rem; }
+    details p { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+
+    /* Form */
     .booking-box {
       max-width: 740px;
       margin: 0 auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 34px;
+      padding: 32px;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      gap: 16px;
     }
 
     @media (max-width: 640px) {
       .form-grid { grid-template-columns: 1fr; }
-      .booking-box { padding: 24px; }
+      .booking-box { padding: 22px; }
     }
 
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
-    label { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.03em; }
+    label { font-size: 0.82rem; color: var(--muted); }
 
     input, select, textarea {
       width: 100%;
@@ -310,25 +455,9 @@
     }
 
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
-    textarea { min-height: 105px; resize: vertical; }
+    textarea { min-height: 100px; resize: vertical; }
 
-    .submit-btn {
-      width: 100%;
-      margin-top: 22px;
-      padding: 14px;
-      font-size: 0.98rem;
-      font-weight: 600;
-      border-radius: 8px;
-      border: none;
-      background: var(--gold);
-      color: #121016;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .submit-btn:hover { background: var(--gold-soft); }
-    .form-note { font-size: 0.82rem; color: var(--muted); margin-top: 14px; text-align: center; }
-
+    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 36px 0;
@@ -337,458 +466,464 @@
       font-size: 0.85rem;
     }
 
-    .socials {
+    .footer-links {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 20px;
       margin-bottom: 14px;
-      flex-wrap: wrap;
     }
 
-    .socials a { color: var(--gold-soft); }
-    .socials a:hover { text-decoration: underline; }
+    .footer-links a { color: var(--gold-soft); cursor: pointer; }
   </style>
 </head>
 <body>
 
+  <!-- Header with 3-Line Menu -->
   <header>
     <div class="container nav-wrap">
-      <a href="#" class="brand">Satva Vedic Research</a>
-      <nav>
-        <a href="#offerings" class="hide-mobile">Offerings</a>
-        <a href="#testimonials" class="hide-mobile">Reviews</a>
-        <a href="#booking" class="btn btn-gold" style="padding: 8px 18px; font-size: 0.85rem;">Book Reading</a>
-      </nav>
+      <a class="brand" onclick="showPage('home')">Satva Vedic Research</a>
+      <button class="menu-btn" aria-label="Open menu" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
+    <nav id="nav-drawer" class="nav-drawer">
+      <a id="nav-home" class="active" onclick="showPage('home')">Home</a>
+      <a id="nav-about" onclick="showPage('about')">About</a>
+      <a id="nav-offerings" onclick="showPage('offerings')">Offerings</a>
+      <a id="nav-contact" onclick="showPage('contact')">Contact &amp; Booking</a>
+    </nav>
   </header>
 
-  <section class="hero">
-    <div class="container">
-      <span class="eyebrow">Panchang • Lagna • Navamsha (D9) • Dashamsha (D10)</span>
-      <h1>Clear, Rooted Vedic Astrology for Life’s Turning Points</h1>
-      <p>
-        Personalized chart analysis by Rohit Jain, delivered digitally worldwide. Grounded in classical Jyotish, divisional charts, and practical clarity.
-      </p>
-      <div class="stats">
-        <span>3+ Years Experience</span>
-        <span>3,000+ Charts Analyzed</span>
-        <span>India &amp; Worldwide</span>
-      </div>
-      <div class="hero-actions">
-        <a href="#booking" class="btn btn-gold">Book a Consultation</a>
-        <a href="#offerings" class="btn btn-outline">View Offerings</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="offerings">
-    <div class="container">
-      <div class="section-head">
-        <h2>Consultation Offerings</h2>
-        <p>Select your currency below. After submitting your birth details, your slot is confirmed directly on WhatsApp.</p>
-        <div class="currency-toggle" role="group" aria-label="Currency selector">
-          <button type="button" id="btn-inr" class="active" onclick="setCurrency('INR')">🇮🇳 India (INR)</button>
-          <button type="button" id="btn-usd" onclick="setCurrency('USD')">🌐 International (USD)</button>
+  <!-- ==================== 1. HOME PAGE (No Pricing Clutter) ==================== -->
+  <main id="page-home" class="page-view active">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Classical Jyotish • Panchang • D1 • D9 • D10</span>
+        <h1>Clear, Rooted Vedic Astrology for Life’s Turning Points</h1>
+        <p>
+          Personalized birth chart readings by Rohit Jain, delivered digitally to clients in India and worldwide.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" onclick="showPage('contact', 'booking')">Book a Consultation</a>
+          <a class="btn btn-outline" onclick="showPage('offerings')">Offerings</a>
         </div>
       </div>
+    </section>
 
-      <!-- Written Q&A Readings -->
-      <h3 class="category-label">Individual Written Readings</h3>
-      <div class="grid">
-        <div class="card">
-          <div>
-            <span class="tag">Written Report</span>
-            <h3>1-Question Reading</h3>
-            <p>Focused analysis and practical timing for a single pressing question on career, marriage, finances, or life direction.</p>
-            <ul class="features">
-              <li>Panchang, Lagna &amp; divisional chart analysis</li>
-              <li>Active dasha &amp; transit timing</li>
-              <li>Delivered digitally as PDF</li>
-            </ul>
-            <div class="delivery-meta" data-inr="Standard: 3 days • Urgent (24 hrs): +₹500" data-usd="Standard: 3 days • Urgent (24 hrs): +$10">
-              Standard: 3 days • Urgent (24 hrs): +₹500
-            </div>
-          </div>
-          <div class="card-footer">
-            <span class="price" data-inr="₹1,000" data-usd="$20">₹1,000</span>
-            <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('1-Question Written Reading')">Select</button>
-          </div>
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Choose Satva Vedic Research?</h2>
+          <p>Classical Jyotish rooted in traditional texts, delivered with modern clarity and accessibility.</p>
         </div>
-
-        <div class="card">
-          <div>
-            <span class="tag">Written Report</span>
-            <h3>2-Question Reading</h3>
-            <p>Detailed guidance covering two related or separate areas of your chart with clear timing windows.</p>
-            <ul class="features">
-              <li>Panchang, Lagna &amp; divisional chart analysis</li>
-              <li>Active dasha &amp; transit timing</li>
-              <li>Delivered digitally as PDF</li>
-            </ul>
-            <div class="delivery-meta" data-inr="Standard: 3 days • Urgent (24 hrs): +₹500" data-usd="Standard: 3 days • Urgent (24 hrs): +$10">
-              Standard: 3 days • Urgent (24 hrs): +₹500
-            </div>
+        <div class="grid">
+          <div class="card" style="text-align: center;">
+            <div class="icon-circle">⭐</div>
+            <h3>Rooted Analysis</h3>
+            <p style="margin-bottom: 0;">Deep study of Panchang, Lagna, Navamsha (D9), Dashamsha (D10), and active Vimshottari dashas for clear timing.</p>
           </div>
-          <div class="card-footer">
-            <span class="price" data-inr="₹1,500" data-usd="$30">₹1,500</span>
-            <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('2-Question Written Reading')">Select</button>
+          <div class="card" style="text-align: center;">
+            <div class="icon-circle">♡</div>
+            <h3>Compassionate Approach</h3>
+            <p style="margin-bottom: 0;">Calm, honest, and supportive sessions focused on practical day-to-day solutions and genuine clarity.</p>
           </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="tag">Written Report</span>
-            <h3>3-Question Reading</h3>
-            <p>Comprehensive written report addressing up to three specific life questions in depth.</p>
-            <ul class="features">
-              <li>Panchang, Lagna &amp; divisional chart analysis</li>
-              <li>Active dasha &amp; transit timing</li>
-              <li>Delivered digitally as PDF</li>
-            </ul>
-            <div class="delivery-meta" data-inr="Standard: 3 days • Urgent (24 hrs): +₹500" data-usd="Standard: 3 days • Urgent (24 hrs): +$10">
-              Standard: 3 days • Urgent (24 hrs): +₹500
-            </div>
-          </div>
-          <div class="card-footer">
-            <span class="price" data-inr="₹2,000" data-usd="$40">₹2,000</span>
-            <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('3-Question Written Reading')">Select</button>
+          <div class="card" style="text-align: center;">
+            <div class="icon-circle">📅</div>
+            <h3>Flexible Sessions</h3>
+            <p style="margin-bottom: 0;">Written PDF reports and scheduled 1-on-1 voice-call consultations delivered worldwide.</p>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Relationship & Live Sessions -->
-      <h3 class="category-label">Relationship &amp; Live Consultations</h3>
-      <div class="grid">
-        <div class="card">
-          <div>
-            <span class="tag">Compatibility</span>
-            <h3>Quick Relationship Synastry</h3>
-            <p>Essential compatibility check comparing both birth charts for emotional alignment and relationship dynamics.</p>
-            <ul class="features">
-              <li>Both Lagna (D1) &amp; Navamsha (D9) charts</li>
-              <li>Core strengths &amp; friction points</li>
-              <li>Delivered digitally as PDF</li>
-            </ul>
-            <div class="delivery-meta" data-inr="Standard: 5 days • Urgent (3 days): +₹1,000" data-usd="Standard: 5 days • Urgent (3 days): +$15">
-              Standard: 5 days • Urgent (3 days): +₹1,000
-            </div>
-          </div>
-          <div class="card-footer">
-            <span class="price" data-inr="₹2,500" data-usd="$45">₹2,500</span>
-            <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('Quick Relationship Synastry')">Select</button>
-          </div>
+    <section style="background: rgba(255,255,255,0.015);">
+      <div class="container">
+        <div class="section-head">
+          <h2>What Our Clients Say</h2>
+          <p>Real stories from those who have found clarity and guidance.</p>
         </div>
-
-        <div class="card">
-          <div>
-            <span class="tag">Comprehensive Compatibility</span>
-            <h3>In-Depth Relationship Check</h3>
-            <p>Full marriage and partnership analysis covering chart synergy, partner Panchang matching, and timing.</p>
-            <ul class="features">
-              <li>Partner Panchang matching &amp; D1/D9 analysis</li>
-              <li>Marriage Muhurat &amp; dasha alignment</li>
-              <li>Detailed written PDF report</li>
-            </ul>
-            <div class="delivery-meta" data-inr="Standard: 5 days • Urgent (3 days): +₹1,000" data-usd="Standard: 5 days • Urgent (3 days): +$15">
-              Standard: 5 days • Urgent (3 days): +₹1,000
-            </div>
+        <div class="grid">
+          <div class="quote-card">
+            <p>“The career timing and dasha breakdown were spot-on and gave me real clarity during a stressful transition.”</p>
+            <div class="quote-meta">Client Name <span>Hyderabad, India • Voice-Call Consultation</span></div>
           </div>
-          <div class="card-footer">
-            <span class="price" data-inr="₹5,000" data-usd="$85">₹5,000</span>
-            <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('In-Depth Relationship Check')">Select</button>
+          <div class="quote-card">
+            <p>“Very thoughtful and honest analysis. Instead of vague predictions, I got practical insight into my chart.”</p>
+            <div class="quote-meta">Client Name <span>Mumbai, India • Written Reading</span></div>
           </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="tag">Live 1-on-1</span>
-            <h3>Voice-Call Consultation</h3>
-            <p>Direct conversational session walking through your chart, current dashas, transits, and upcoming turning points.</p>
-            <ul class="features">
-              <li>Dedicated live voice call</li>
-              <li>Career (D10), relationships &amp; timing</li>
-              <li>Live Q&amp;A included</li>
-            </ul>
-            <div class="delivery-meta" data-inr="Standard: 5–7 days • Urgent (3 days): +₹1,000" data-usd="Standard: 5–7 days • Urgent (3 days): +$15">
-              Standard: 5–7 days • Urgent (3 days): +₹1,000
-            </div>
-          </div>
-          <div class="card-footer">
-            <span class="price" data-inr="₹3,000" data-usd="$55">₹3,000</span>
-            <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('Voice-Call Consultation')">Select</button>
+          <div class="quote-card">
+            <p>“The synastry report helped us understand our communication patterns and strengths with complete honesty.”</p>
+            <div class="quote-meta">Client Name <span>USA • Relationship Synastry</span></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="testimonials">
-    <div class="container">
-      <div class="section-head">
-        <h2>Client Reflections</h2>
-        <p>Replace these placeholders with your real client feedback or screenshots.</p>
-      </div>
-      <div class="grid">
-        <div class="quote-card">
-          <p>“The career timing and dasha breakdown were spot-on and gave me real clarity during a stressful transition.”</p>
-          <div class="quote-meta">Client Name <span>Hyderabad, India • Voice-Call Consultation</span></div>
-        </div>
-        <div class="quote-card">
-          <p>“Very thoughtful and honest analysis. Instead of vague predictions, I got practical insight into my chart.”</p>
-          <div class="quote-meta">Client Name <span>Mumbai, India • Written Reading</span></div>
-        </div>
-        <div class="quote-card">
-          <p>“The synastry report helped us understand our communication patterns and strengths with complete honesty.”</p>
-          <div class="quote-meta">Client Name <span>USA • Relationship Synastry</span></div>
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to Find Your Light?</h2>
+          <p>Take the first step towards clarity and alignment. Begin your personalized consultation or explore our approach.</p>
+          <div class="cta-stack">
+            <a class="btn btn-gold" onclick="showPage('contact', 'booking')">Start Your Journey</a>
+            <a class="btn btn-outline" onclick="showPage('about')">Learn More</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-  <!-- FAQ Section -->
-  <section id="faq">
-    <div class="container">
-      <div class="section-head">
-        <h2>Everything You Need to Know</h2>
-        <p>Get answers to common questions about our offerings, process, and what to expect from our session.</p>
-      </div>
+    </section>
+  </main>
 
-      <!-- Quick Info Highlights Grid -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; max-width: 960px; margin: 0 auto 38px;">
-        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 18px; text-align: center;">
-          <div style="font-size: 1.5rem; margin-bottom: 8px;">🕒</div>
-          <h4 style="color: var(--gold-soft); font-size: 0.96rem; margin-bottom: 6px; font-weight: 600;">Query Hours</h4>
-          <p style="color: var(--muted); font-size: 0.85rem; line-height: 1.5; margin: 0;">
-            24×7 by appointment<br />
-            Queries: 12:00 PM – 12:00 AM IST
+  <!-- ==================== 2. ABOUT PAGE ==================== -->
+  <main id="page-about" class="page-view">
+    <section>
+      <div class="container" style="max-width: 820px;">
+        <div class="section-head">
+          <span class="eyebrow">About Satva Vedic Research</span>
+          <h2>Guided by Classical Jyotish &amp; Practical Wisdom</h2>
+          <p>Meet Rohit Jain — Vedic astrologer with 3+ years of dedicated practice and 3,000+ birth charts analyzed.</p>
+        </div>
+
+        <div class="card" style="margin-bottom: 24px;">
+          <h3>My Work Style &amp; Approach</h3>
+          <p>
+            At Satva Vedic Research, every reading begins with the fundamentals: Panchang elements (Tithi, Vara, Nakshatra, Yoga, Karana), the Lagna (D1) chart, and relevant divisional charts such as Navamsha (D9) and Dashamsha (D10). Rather than relying on generic sun-sign descriptions or fear-based predictions, I look closely at active Vimshottari dashas and planetary transits to give you clear, grounded timing and honest guidance.
+          </p>
+          <p style="margin-bottom: 0;">
+            My experience analyzing over 3,000 charts across career transitions, marriage timing, relationship compatibility, and personal turning points helps translate complex Jyotish concepts into calm, practical language you can actually use.
           </p>
         </div>
 
-        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 18px; text-align: center;">
-          <div style="font-size: 1.5rem; margin-bottom: 8px;">⚡</div>
-          <h4 style="color: var(--gold-soft); font-size: 0.96rem; margin-bottom: 6px; font-weight: 600;">Response Time</h4>
-          <p style="color: var(--muted); font-size: 0.85rem; line-height: 1.5; margin: 0;">
-            Within 2–4 business hours
-          </p>
+        <div class="card" style="margin-bottom: 24px;">
+          <h3>What to Expect &amp; Required Details</h3>
+          <ul class="features" style="margin-bottom: 0;">
+            <li><strong>Required Details:</strong> Your full name, Date of Birth, exact Time of Birth (with AM/PM), and Place of Birth (for relationship checks, include both partners' details).</li>
+            <li><strong>Written PDF Reports:</strong> Permanent, structured PDF copies delivered directly on WhatsApp (or email on request).</li>
+            <li><strong>Clear Remedies:</strong> Simple, effective remedies built around everyday habits whenever required by your chart.</li>
+            <li><strong>Follow-Up Support:</strong> Brief clarifying questions on the delivered reading are welcome within 48 hours.</li>
+          </ul>
         </div>
 
-        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 18px; text-align: center;">
-          <div style="font-size: 1.5rem; margin-bottom: 8px;">🔒</div>
-          <h4 style="color: var(--gold-soft); font-size: 0.96rem; margin-bottom: 6px; font-weight: 600;">Confidentiality</h4>
-          <p style="color: var(--muted); font-size: 0.85rem; line-height: 1.5; margin: 0;">
-            100% private &amp; secured session guaranteed
+        <div class="philosophy-box">
+          <h3>My Philosophy</h3>
+          <p style="color: #e6e0d4; margin-bottom: 0;">
+            Astrology is not meant to bind you to fate—it is a lamp that illuminates the terrain ahead. While your birth chart reflects your karmic tendencies and supportive timing windows, how those potentials unfold depends deeply on your awareness, choices, and actions.
           </p>
+          <div class="astro-quote">
+            “Jyotish is the eye of the Vedas — it shows the path in the dark, while free will chooses how we walk it.”
+          </div>
         </div>
 
-        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 18px; text-align: center;">
-          <div style="font-size: 1.5rem; margin-bottom: 8px;">💬</div>
-          <h4 style="color: var(--gold-soft); font-size: 0.96rem; margin-bottom: 6px; font-weight: 600;">Follow-Up</h4>
-          <p style="color: var(--muted); font-size: 0.85rem; line-height: 1.5; margin: 0;">
-            Brief clarifications welcome for 48 hours
-          </p>
+        <div class="cta-box" style="margin-top: 38px;">
+          <h2>Ready to Begin?</h2>
+          <p>Choose the reading that fits your current question or book a consultation directly.</p>
+          <div class="cta-stack">
+            <a class="btn btn-gold" onclick="showPage('contact', 'booking')">Book a Session</a>
+            <a class="btn btn-outline" onclick="showPage('offerings')">Offerings</a>
+          </div>
         </div>
       </div>
+    </section>
+  </main>
 
-      <div style="max-width: 760px; margin: 0 auto;">
-
-        <!-- Category 1: Session & Booking -->
-        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: var(--gold-soft); margin: 28px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px;">
-          Session &amp; Booking
-        </h3>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <details style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; cursor: pointer;">
-            <summary style="font-weight: 500; color: var(--gold-soft); font-size: 0.96rem;">How are readings delivered?</summary>
-            <p style="color: var(--muted); font-size: 0.91rem; margin-top: 10px;">
-              Written readings and relationship synastry reports are delivered digitally as a detailed PDF directly on WhatsApp (or email on request). Live consultations are conducted as dedicated 1-on-1 voice-call sessions at a mutually confirmed time.
-            </p>
-          </details>
-
-          <details style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; cursor: pointer;">
-            <summary style="font-weight: 500; color: var(--gold-soft); font-size: 0.96rem;">What should I prepare for my reading?</summary>
-            <p style="color: var(--muted); font-size: 0.91rem; margin-top: 10px;">
-              Please share your Date of Birth, Time of Birth, and Place of Birth as precisely as possible, along with your clear questions or focus areas (for relationship checks, include your partner’s birth details as well).
-            </p>
-          </details>
-
-          <details style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; cursor: pointer;">
-            <summary style="font-weight: 500; color: var(--gold-soft); font-size: 0.96rem;">Can I keep a copy of my reading?</summary>
-            <p style="color: var(--muted); font-size: 0.91rem; margin-top: 10px;">
-              Yes, a permanent PDF copy is provided for all written reports so you can save and revisit your analysis anytime.
-            </p>
-          </details>
+  <!-- ==================== 3. OFFERINGS PAGE (Pricing Lives Here) ==================== -->
+  <main id="page-offerings" class="page-view">
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Consultation Offerings</h2>
+          <p>Switch between INR and USD below. Click any service to open the booking form with that reading pre-selected.</p>
+          <div class="currency-toggle" role="group" aria-label="Currency selector">
+            <button type="button" id="btn-inr" class="active" onclick="setCurrency('INR')">🇮🇳 India (INR)</button>
+            <button type="button" id="btn-usd" onclick="setCurrency('USD')">🌐 International (USD)</button>
+          </div>
         </div>
 
-        <!-- Category 2: Offerings & Approach -->
-        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: var(--gold-soft); margin: 32px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px;">
-          Offerings &amp; Approach
-        </h3>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <details style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; cursor: pointer;">
-            <summary style="font-weight: 500; color: var(--gold-soft); font-size: 0.96rem;">Do you provide remedies?</summary>
-            <p style="color: var(--muted); font-size: 0.91rem; margin-top: 10px;">
-              Yes—simple, practical, and effective remedies built around day-to-day activities whenever they are important and required as per your chart.
-            </p>
-          </details>
-
-          <details style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; cursor: pointer;">
-            <summary style="font-weight: 500; color: var(--gold-soft); font-size: 0.96rem;">How accurate are predictions?</summary>
-            <p style="color: var(--muted); font-size: 0.91rem; margin-top: 10px;">
-              Astrology guides through the vision and light of the divine. However, how events unfold in real life also depends on your free will, choices, and actions.
-            </p>
-          </details>
-
-          <details style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; cursor: pointer;">
-            <summary style="font-weight: 500; color: var(--gold-soft); font-size: 0.96rem;">Do you provide an exact time frame?</summary>
-            <p style="color: var(--muted); font-size: 0.91rem; margin-top: 10px;">
-              Yes, we provide the most favorable and supportive time frames for any prediction based on your active dashas and planetary transits.
-            </p>
-          </details>
-        </div>
-
-        <!-- Category 3: Payment & Policies -->
-        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: var(--gold-soft); margin: 32px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px;">
-          Payment &amp; Policies
-        </h3>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <details style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; cursor: pointer;">
-            <summary style="font-weight: 500; color: var(--gold-soft); font-size: 0.96rem;">What payment methods do you accept?</summary>
-            <p style="color: var(--muted); font-size: 0.91rem; margin-top: 10px;">
-              <strong>Indian clients:</strong> UPI (Google Pay, PhonePe, Paytm) and bank transfer on special request.<br />
-              <strong>International clients:</strong> Xoom (a PayPal service) or Wise. Payment is typically due before the report is prepared.
-            </p>
-          </details>
-
-          <details style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; cursor: pointer;">
-            <summary style="font-weight: 500; color: var(--gold-soft); font-size: 0.96rem;">What is your rescheduling policy?</summary>
-            <p style="color: var(--muted); font-size: 0.91rem; margin-top: 10px;">
-              Please inform us at least 10–12 hours before rescheduling a call session. Rescheduling is subject to the situation on either side. A no-show without prior notice may affect refund eligibility, though each situation varies—so please respect both our time and yours.
-            </p>
-          </details>
-        </div>
-
-        <!-- Category 4: Technical & Practical -->
-        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: var(--gold-soft); margin: 32px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px;">
-          Technical &amp; Practical
-        </h3>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <details style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; cursor: pointer;">
-            <summary style="font-weight: 500; color: var(--gold-soft); font-size: 0.96rem;">Do I need the exact time of birth?</summary>
-            <p style="color: var(--muted); font-size: 0.91rem; margin-top: 10px;">
-              Astrological guidance works best with a precise birth time, so it is recommended to provide the most reliable details you have. An approximate time within 1–2 hours can still work, though accuracy may vary accordingly.
-            </p>
-          </details>
-
-          <details style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; cursor: pointer;">
-            <summary style="font-weight: 500; color: var(--gold-soft); font-size: 0.96rem;">Do you work with international clients?</summary>
-            <p style="color: var(--muted); font-size: 0.91rem; margin-top: 10px;">
-              Yes, written reports are available worldwide. Voice-call consultations are scheduled at a mutually convenient time for both parties. Payments via Xoom (through PayPal) or Wise are accepted.
-            </p>
-          </details>
-
-          <details style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; cursor: pointer;">
-            <summary style="font-weight: 500; color: var(--gold-soft); font-size: 0.96rem;">How do I receive my report?</summary>
-            <p style="color: var(--muted); font-size: 0.91rem; margin-top: 10px;">
-              Report delivery details are confirmed after you submit your booking request and confirmation. Contact us on WhatsApp if you need any further assistance.
-            </p>
-          </details>
-
-          <details style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; cursor: pointer;">
-            <summary style="font-weight: 500; color: var(--gold-soft); font-size: 0.96rem;">Can I ask follow-up questions?</summary>
-            <p style="color: var(--muted); font-size: 0.91rem; margin-top: 10px;">
-              Yes, within 24–48 hours you can ask clarifying doubts related to each question around the discussed subject. Anything outside that scope requires fresh analysis, for which we recommend booking a new session.
-            </p>
-          </details>
-        </div>
-
-        <!-- Separate Contact CTA Box -->
-        <div style="margin-top: 38px; padding: 28px 24px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; text-align: center;">
-          <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: var(--gold-soft); margin-bottom: 6px;">Still have questions?</h3>
-          <p style="font-weight: 500; color: var(--text); font-size: 0.98rem; margin-bottom: 8px;">Can’t find what you are looking for?</p>
-          <p style="color: var(--muted); font-size: 0.92rem; max-width: 520px; margin: 0 auto 20px;">
-            Reach out to us directly and we’ll be happy to assist and clarify anything around our offerings.
-          </p>
-          <a href="https://wa.me/919346593713?text=Namaste%20Rohit%2C%20I%20have%20a%20question%20about%20Satva%20Vedic%20Research%20consultations." target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: #25d366; color: #0b1610; font-weight: 600; font-size: 0.95rem; padding: 12px 24px; border-radius: 999px; transition: opacity 0.2s ease;">
-            💬 Chat on WhatsApp
-          </a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="booking">
-    <div class="container">
-      <div class="section-head">
-        <h2>Request a Consultation</h2>
-        <p>Fill in your birth details below. Clicking the button opens WhatsApp with your details pre-filled so we can confirm your slot and share payment details.</p>
-      </div>
-
-      <div class="booking-box">
-        <form id="booking-form" onsubmit="sendToWhatsApp(event)">
-          <div class="form-grid">
-            <div class="field">
-              <label for="name">Full Name *</label>
-              <input type="text" id="name" required placeholder="Your full name" />
+        <h3 class="category-label">Individual Written Readings</h3>
+        <div class="grid">
+          <div class="card">
+            <div>
+              <span class="tag">Written Report</span>
+              <h3>1-Question Reading</h3>
+              <p>Focused analysis and practical timing for a single pressing question.</p>
+              <ul class="features">
+                <li>Panchang, Lagna &amp; divisional chart analysis</li>
+                <li>Active dasha &amp; transit timing</li>
+                <li>Delivered digitally as PDF</li>
+              </ul>
+              <div class="delivery-meta" data-inr="Standard: 3 days • Urgent (24 hrs): +₹500" data-usd="Standard: 3 days • Urgent (24 hrs): +$10">Standard: 3 days • Urgent (24 hrs): +₹500</div>
             </div>
-
-            <div class="field">
-              <label for="service">Select Reading *</label>
-              <select id="service" required>
-                <option value="1-Question Written Reading">1-Question Written Reading</option>
-                <option value="2-Question Written Reading">2-Question Written Reading</option>
-                <option value="3-Question Written Reading">3-Question Written Reading</option>
-                <option value="Quick Relationship Synastry">Quick Relationship Synastry</option>
-                <option value="In-Depth Relationship Check">In-Depth Relationship Check</option>
-                <option value="Voice-Call Consultation">Voice-Call Consultation</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="speed">Delivery Speed *</label>
-              <select id="speed" required>
-                <option value="Standard">Standard Delivery</option>
-                <option value="Urgent Add-on">Urgent Delivery (Priority Add-on)</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="dob">Date of Birth *</label>
-              <input type="date" id="dob" required />
-            </d>
-                <div class="field">
-              <label for="tob">Time of Birth (with AM/PM) *</label>
-              <input type="time" id="tob" required />
-            </div>
-
-            <div class="field">
-              <label for="pob">Place of Birth (City, State/Country) *</label>
-              <input type="text" id="pob" required placeholder="e.g., Hyderabad, India" />
-            </div>
-
-            <div class="field full">
-              <label for="location">Current Country *</label>
-              <input type="text" id="location" required placeholder="e.g., India / USA" />
-            </div>
-
-            <div class="field full">
-              <label for="questions">Your Questions / Partner Details</label>
-              <textarea id="questions" placeholder="Share your questions here (for synastry or relationship checks, include your partner's Date, Time, and Place of Birth)."></textarea>
+            <div class="card-footer">
+              <span class="price" data-inr="₹1,000" data-usd="$20">₹1,000</span>
+              <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('1-Question Written Reading')">Book</button>
             </div>
           </div>
 
-          <button type="submit" class="submit-btn">Continue on WhatsApp →</button>
-          <p class="form-note">No payment is charged on this page. Slots are confirmed manually via WhatsApp (UPI for India; bank/international transfer for abroad).</p>
-        </form>
-      </div>
-    </div>
-  </section>
+          <div class="card">
+            <div>
+              <span class="tag">Written Report</span>
+              <h3>2-Question Reading</h3>
+              <p>Detailed guidance covering two related or separate areas of your chart.</p>
+              <ul class="features">
+                <li>Panchang, Lagna &amp; divisional chart analysis</li>
+                <li>Active dasha &amp; transit timing</li>
+                <li>Delivered digitally as PDF</li>
+              </ul>
+              <div class="delivery-meta" data-inr="Standard: 3 days • Urgent (24 hrs): +₹500" data-usd="Standard: 3 days • Urgent (24 hrs): +$10">Standard: 3 days • Urgent (24 hrs): +₹500</div>
+            </div>
+            <div class="card-footer">
+              <span class="price" data-inr="₹1,500" data-usd="$30">₹1,500</span>
+              <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('2-Question Written Reading')">Book</button>
+            </div>
+          </div>
 
+          <div class="card">
+            <div>
+              <span class="tag">Written Report</span>
+              <h3>3-Question Reading</h3>
+              <p>Comprehensive written report addressing up to three life questions in depth.</p>
+              <ul class="features">
+                <li>Panchang, Lagna &amp; divisional chart analysis</li>
+                <li>Active dasha &amp; transit timing</li>
+                <li>Delivered digitally as PDF</li>
+              </ul>
+              <div class="delivery-meta" data-inr="Standard: 3 days • Urgent (24 hrs): +₹500" data-usd="Standard: 3 days • Urgent (24 hrs): +$10">Standard: 3 days • Urgent (24 hrs): +₹500</div>
+            </div>
+            <div class="card-footer">
+              <span class="price" data-inr="₹2,000" data-usd="$40">₹2,000</span>
+              <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('3-Question Written Reading')">Book</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="category-label">Relationship &amp; Live Consultations</h3>
+        <div class="grid">
+          <div class="card">
+            <div>
+              <span class="tag">Compatibility</span>
+              <h3>Quick Relationship Synastry</h3>
+              <p>Essential compatibility check comparing both charts for emotional alignment.</p>
+              <ul class="features">
+                <li>Both Lagna (D1) &amp; Navamsha (D9) charts</li>
+                <li>Core strengths &amp; friction points</li>
+                <li>Delivered digitally as PDF</li>
+              </ul>
+              <div class="delivery-meta" data-inr="Standard: 5 days • Urgent (3 days): +₹1,000" data-usd="Standard: 5 days • Urgent (3 days): +$15">Standard: 5 days • Urgent (3 days): +₹1,000</div>
+            </div>
+            <div class="card-footer">
+              <span class="price" data-inr="₹2,500" data-usd="$45">₹2,500</span>
+              <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('Quick Relationship Synastry')">Book</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="tag">Comprehensive Compatibility</span>
+              <h3>In-Depth Relationship Check</h3>
+              <p>Full marriage and partnership analysis with Panchang matching and timing.</p>
+              <ul class="features">
+                <li>Partner Panchang matching &amp; D1/D9 analysis</li>
+                <li>Marriage Muhurat &amp; dasha alignment</li>
+                <li>Detailed written PDF report</li>
+              </ul>
+              <div class="delivery-meta" data-inr="Standard: 5 days • Urgent (3 days): +₹1,000" data-usd="Standard: 5 days • Urgent (3 days): +$15">Standard: 5 days • Urgent (3 days): +₹1,000</div>
+            </div>
+            <div class="card-footer">
+              <span class="price" data-inr="₹5,000" data-usd="$85">₹5,000</span>
+              <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('In-Depth Relationship Check')">Book</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="tag">Live 1-on-1</span>
+              <h3>Voice-Call Consultation</h3>
+              <p>Direct conversational session walking through your chart and next turning points.</p>
+              <ul class="features">
+                <li>Dedicated live voice call</li>
+                <li>Career (D10), relationships &amp; timing</li>
+                <li>Live Q&amp;A included</li>
+              </ul>
+              <div class="delivery-meta" data-inr="Standard: 5–7 days • Urgent (3 days): +₹1,000" data-usd="Standard: 5–7 days • Urgent (3 days): +$15">Standard: 5–7 days • Urgent (3 days): +₹1,000</div>
+            </div>
+            <div class="card-footer">
+              <span class="price" data-inr="₹3,000" data-usd="$55">₹3,000</span>
+              <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('Voice-Call Consultation')">Book</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 4. CONTACT & BOOKING PAGE (FAQs + Form) ==================== -->
+  <main id="page-contact" class="page-view">
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything You Need to Know</h2>
+          <p>Get answers to common questions about our offerings, process, and what to expect from our session.</p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <div style="font-size: 1.4rem;">🕒</div>
+            <h4>Query Hours</h4>
+            <p>24×7 by appointment<br />Queries: 12:00 PM – 12:00 AM IST</p>
+          </div>
+          <div class="info-card">
+            <div style="font-size: 1.4rem;">⚡</div>
+            <h4>Response Time</h4>
+            <p>Within 2–4 business hours</p>
+          </div>
+          <div class="info-card">
+            <div style="font-size: 1.4rem;">🔒</div>
+            <h4>Confidentiality</h4>
+            <p>Private &amp; secured session guaranteed</p>
+          </div>
+          <div class="info-card">
+            <div style="font-size: 1.4rem;">💬</div>
+            <h4>Follow-Up</h4>
+            <p>Brief clarifications welcome for 48 hours</p>
+          </div>
+        </div>
+
+        <div style="max-width: 760px; margin: 0 auto 56px;">
+          <h3 class="faq-cat">Session &amp; Booking</h3>
+          <details>
+            <summary>How are readings delivered?</summary>
+            <p>Written readings and relationship synastry reports are delivered digitally as a detailed PDF directly on WhatsApp (or email on request). Live consultations are scheduled 1-on-1 voice-call sessions.</p>
+          </details>
+          <details>
+            <summary>What should I prepare for my reading?</summary>
+            <p>Please share your Date of Birth, Time of Birth, and Place of Birth as precisely as possible, along with your clear questions.</p>
+          </details>
+          <details>
+            <summary>Can I keep a copy of my reading?</summary>
+            <p>Yes, a permanent PDF copy is provided for all written reports.</p>
+          </details>
+
+          <h3 class="faq-cat">Offerings &amp; Approach</h3>
+          <details>
+            <summary>Do you provide remedies?</summary>
+            <p>Yes—simple, practical, and effective remedies built around day-to-day activities whenever required as per your chart.</p>
+          </details>
+          <details>
+            <summary>How accurate are predictions?</summary>
+            <p>Astrology guides through the vision and light of the divine. How events unfold in real life also depends on your free will, choices, and actions.</p>
+          </details>
+          <details>
+            <summary>Do you provide an exact time frame?</summary>
+            <p>Yes, we provide the most favorable and supportive time frames for any prediction based on your dashas and transits.</p>
+          </details>
+
+          <h3 class="faq-cat">Payment &amp; Policies</h3>
+          <details>
+            <summary>What payment methods do you accept?</summary>
+            <p><strong>Indian clients:</strong> UPI (Google Pay, PhonePe, Paytm) and bank transfer on special request.<br /><strong>International clients:</strong> Xoom (by PayPal) or Wise. Payment is typically due before the report is prepared.</p>
+          </details>
+          <details>
+            <summary>What is your rescheduling policy?</summary>
+            <p>Please inform us at least 10–12 hours before rescheduling a call session. A no-show without prior notice may affect refund eligibility, though each situation varies.</p>
+          </details>
+
+          <h3 class="faq-cat">Technical &amp; Practical</h3>
+          <details>
+            <summary>Do I need the exact time of birth?</summary>
+            <p>A precise birth time is recommended for the best clarity. An approximate window of 1–2 hours can still work, though accuracy may vary.</p>
+          </details>
+          <details>
+            <summary>Do you work with international clients?</summary>
+            <p>Yes, written reports are available worldwide. Call consultations are fixed at a mutually convenient time.</p>
+          </details>
+          <details>
+            <summary>How do I receive my report?</summary>
+            <p>Report delivery details are confirmed after your booking request and confirmation. Reach out on WhatsApp for any assistance.</p>
+          </details>
+          <details>
+            <summary>Can I ask follow-up questions?</summary>
+            <p>Yes, within 24–48 hours you can ask clarifying doubts related to the discussed subject. New topics require a fresh session.</p>
+          </details>
+
+          <div class="cta-box" style="margin-top: 32px; padding: 30px 22px;">
+            <h3 style="font-size: 1.65rem; color: var(--gold-soft); margin-bottom: 6px;">Still have questions?</h3>
+            <p style="margin-bottom: 18px;">Can’t find what you are looking for? Reach out to us directly and we’ll be happy to assist and clarify anything around our offerings.</p>
+            <a href="https://wa.me/919346593713?text=Namaste%20Rohit%2C%20I%20have%20a%20question%20about%20Satva%20Vedic%20Research." target="_blank" rel="noopener noreferrer" class="btn" style="background: #25d366; color: #0b1610; font-weight: 600; border-radius: 999px;">
+              💬 Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+          <!-- Booking Form -->
+        <div id="booking" class="section-head" style="margin-bottom: 24px;">
+          <h2>Book a Consultation</h2>
+          <p>Submit your birth details below to continue on WhatsApp and confirm your slot.</p>
+        </div>
+
+        <div class="booking-box">
+          <form onsubmit="sendToWhatsApp(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" required placeholder="Your full name" />
+              </div>
+              <div class="field">
+                <label for="service">Select Reading *</label>
+                <select id="service" required>
+                  <option value="1-Question Written Reading">1-Question Written Reading</option>
+                  <option value="2-Question Written Reading">2-Question Written Reading</option>
+                  <option value="3-Question Written Reading">3-Question Written Reading</option>
+                  <option value="Quick Relationship Synastry">Quick Relationship Synastry</option>
+                  <option value="In-Depth Relationship Check">In-Depth Relationship Check</option>
+                  <option value="Voice-Call Consultation">Voice-Call Consultation</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="speed">Delivery Speed *</label>
+                <select id="speed" required>
+                  <option value="Standard">Standard Delivery</option>
+                  <option value="Urgent Add-on">Urgent Delivery (Priority Add-on)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dob">Date of Birth *</label>
+                <input type="date" id="dob" required />
+              </div>
+              <div class="field">
+                <label for="tob">Time of Birth (with AM/PM) *</label>
+                <input type="time" id="tob" required />
+              </div>
+              <div class="field">
+                <label for="pob">Place of Birth *</label>
+                <input type="text" id="pob" required placeholder="e.g., Hyderabad, India" />
+              </div>
+              <div class="field full">
+                <label for="location">Current Country *</label>
+                <input type="text" id="location" required placeholder="e.g., India / USA" />
+              </div>
+              <div class="field full">
+                <label for="questions">Your Questions / Partner Details</label>
+                <textarea id="questions" placeholder="Share your questions (for relationship checks, include partner's Date, Time, and Place of Birth)."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 20px;">Continue on WhatsApp →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
   <footer>
     <div class="container">
-      <div class="socials">
-        <a href="https://wa.me/919346593713" target="_blank" rel="noopener">WhatsApp (+91 93465 93713)</a>
-        <a href="https://instagram.com/satvavedicresearch" target="_blank" rel="noopener">Instagram @satvavedicresearch </a>
-        <a href="#offerings">Offerings</a>
-        <a href="#booking">Book Reading</a>
+      <div class="footer-links">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('about')">About</a>
+        <a onclick="showPage('offerings')">Offerings</a>
+        <a onclick="showPage('contact')">Contact</a>
+        <a href="https://instagram.com/satvavedicresearch" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/919346593713" target="_blank" rel="noopener">WhatsApp</a>
       </div>
       <p>© 2026 Satva Vedic Research • Vedic Astrology Consultations Worldwide</p>
     </div>
@@ -796,31 +931,52 @@
 
   <script>
     const WHATSAPP_NUMBER = "919346593713";
-
     let currentCurrency = "INR";
+
+    function toggleMenu() {
+      document.getElementById("nav-drawer").classList.toggle("open");
+    }
+
+    function showPage(pageId, scrollTargetId) {
+      document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
+      document.getElementById("page-" + pageId).classList.add("active");
+
+      document.querySelectorAll("#nav-drawer a").forEach(a => a.classList.remove("active"));
+      const activeNav = document.getElementById("nav-" + pageId);
+      if (activeNav) activeNav.classList.add("active");
+
+      document.getElementById("nav-drawer").classList.remove("open");
+
+      if (scrollTargetId) {
+        setTimeout(() => {
+          const el = document.getElementById(scrollTargetId);
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        }, 50);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
 
     function setCurrency(currency) {
       currentCurrency = currency;
       document.getElementById("btn-inr").classList.toggle("active", currency === "INR");
       document.getElementById("btn-usd").classList.toggle("active", currency === "USD");
 
-      document.querySelectorAll(".price").forEach((el) => {
+      document.querySelectorAll(".price").forEach(el => {
         el.textContent = currency === "INR" ? el.dataset.inr : el.dataset.usd;
       });
-
-      document.querySelectorAll(".delivery-meta").forEach((el) => {
+      document.querySelectorAll(".delivery-meta").forEach(el => {
         el.textContent = currency === "INR" ? el.dataset.inr : el.dataset.usd;
       });
     }
 
     function selectService(serviceName) {
       document.getElementById("service").value = serviceName;
-      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+      showPage("contact", "booking");
     }
 
     function sendToWhatsApp(event) {
       event.preventDefault();
-
       const name = document.getElementById("name").value.trim();
       const service = document.getElementById("service").value;
       const speed = document.getElementById("speed").value;
@@ -841,8 +997,7 @@
         `*Current Country:* ${location}\n` +
         `*Questions / Partner Details:* ${questions}`;
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     }
   </script>
 </body>
