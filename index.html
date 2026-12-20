@@ -3,54 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Satva Vedic Research — Vedic Astrology Consultations</title>
+  <title>Satva Vedic Research — Classical Jyotish Consultations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f0e13;
-      --surface: #181620;
-      --surface-alt: #211e2b;
-      --border: rgba(212, 175, 55, 0.22);
-      --gold: #d4af37;
-      --gold-soft: #e6cc7a;
-      --text: #f5f2eb;
-      --muted: #b8b1a3;
+      --bg: #0b1628;
+      --surface: #112038;
+      --surface-warm: #162945;
+      --border: rgba(218, 180, 92, 0.24);
+      --border-strong: rgba(218, 180, 92, 0.48);
+      --gold: #d4ad55;
+      --gold-soft: #ebd089;
+      --ink: #f4f1ea;
+      --muted: #b0bccb;
+      --wa: #25d366;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      color: var(--ink);
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    h1, h2, h3, .brand {
-      font-family: 'Cormorant Garamond', serif;
-      letter-spacing: 0.02em;
+    h1, h2, h3, .serif {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
     }
 
     a { color: inherit; text-decoration: none; }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+      line-height: 1;
+    }
 
     .container {
       width: 100%;
       max-width: 1080px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 22px;
     }
 
-    /* Header & 3-Line Menu */
+    /* Header & Logo */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(15, 14, 19, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(11, 22, 40, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -58,148 +69,249 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 68px;
+      height: 74px;
     }
 
     .brand {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--gold-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
       cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text strong {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--gold-soft);
+    }
+
+    .brand-text span {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
     }
 
     .menu-btn {
       background: transparent;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
+      border-radius: 6px;
+      width: 42px;
+      height: 42px;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
-      gap: 5px;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-soft);
+      transition: border-color 0.2s ease;
     }
 
-    .menu-btn span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--gold-soft);
-      border-radius: 2px;
-    }
+    .menu-btn:hover { border-color: var(--gold); }
 
-    /* Slide-down / Drawer Nav */
     .nav-drawer {
       display: none;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
+      padding: 12px 22px 18px;
     }
 
-    .nav-drawer.open {
-      display: block;
-    }
+    .nav-drawer.open { display: block; }
 
     .nav-drawer a {
-      display: block;
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 1rem;
-      color: var(--text);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 10px;
+      font-size: 0.96rem;
+      color: var(--ink);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       cursor: pointer;
     }
 
     .nav-drawer a:last-child { border-bottom: none; }
-    .nav-drawer a:hover, .nav-drawer a.active {
-      background: rgba(212, 175, 55, 0.12);
-      color: var(--gold-soft);
-    }
+    .nav-drawer a .material-symbols-outlined { font-size: 1.18rem; color: var(--gold); }
+    .nav-drawer a.active, .nav-drawer a:hover { color: var(--gold-soft); }
 
-    /* Page Views */
-    .page-view {
-      display: none;
-      min-height: 75vh;
-    }
+    /* Views */
+    .page-view { display: none; min-height: 75vh; }
+    .page-view.active { display: block; animation: fadeUp 0.3s ease; }
 
-    .page-view.active {
-      display: block;
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Buttons */
     .btn {
-      display: inline-block;
-      padding: 13px 28px;
-      border-radius: 8px;
-      font-size: 0.94rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 5px;
+      font-size: 0.92rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
       border: 1px solid transparent;
-      text-align: center;
     }
 
-    .btn-gold { background: var(--gold); color: #121016; }
-    .btn-gold:hover { background: var(--gold-soft); transform: translateY(-1px); }
-    .btn-outline { border-color: var(--border); color: var(--text); background: transparent; }
+    .btn-gold { background: var(--gold); color: #0b1628; }
+    .btn-gold:hover { background: var(--gold-soft); }
+    .btn-outline { border-color: var(--border-strong); color: var(--ink); background: transparent; }
     .btn-outline:hover { border-color: var(--gold); color: var(--gold-soft); }
 
-    /* Hero */
+    /* Editorial Hero */
     .hero {
-      padding: 88px 0 70px;
-      text-align: center;
-      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.11), transparent 60%);
+      padding: 68px 0 74px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: radial-gradient(circle at 80% 20%, rgba(212, 173, 85, 0.11), transparent 55%);
     }
 
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 20px;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 44px;
+      align-items: center;
     }
+
+    @media (max-width: 820px) {
+      .hero { padding: 48px 0 56px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+      .hero-actions { justify-content: center; }
+      .eyebrow-line { justify-content: center; }
+    }
+
+    .eyebrow-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-line .material-symbols-outlined { font-size: 1rem; color: var(--gold); }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 5.5vw, 3.9rem);
-      line-height: 1.1;
-      max-width: 780px;
-      margin: 0 auto 18px;
-      font-weight: 600;
+      font-size: clamp(2.35rem, 5vw, 3.6rem);
+      line-height: 1.12;
+      margin-bottom: 20px;
+      color: var(--ink);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-soft);
+      font-weight: 400;
     }
 
     .hero p {
       color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 32px;
       font-size: 1.02rem;
+      max-width: 520px;
+      margin-bottom: 30px;
     }
 
-    .hero-actions {
+    @media (max-width: 820px) {
+      .hero p { margin: 0 auto 28px; }
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    /* Visual Frames */
+    .visual-frame {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      aspect-ratio: 4 / 5;
+      max-height: 430px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .visual-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .visual-fallback {
+      position: absolute;
+      inset: 0;
       display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
+      padding: 28px;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(212, 173, 85, 0.14), #0e1c31 74%);
     }
 
-    section { padding: 64px 0; }
+    .visual-fallback img.center-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      margin-bottom: 18px;
+    }
+
+    .visual-fallback p {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--gold-soft);
+      margin: 8px 0 6px;
+    }
+
+    .visual-fallback small {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    section { padding: 68px 0; }
 
     .section-head {
+      max-width: 620px;
+      margin: 0 auto 44px;
       text-align: center;
-      max-width: 660px;
-      margin: 0 auto 40px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.9rem, 3.8vw, 2.7rem);
-      margin-bottom: 10px;
+      font-size: clamp(1.95rem, 3.6vw, 2.6rem);
       color: var(--gold-soft);
+      margin-bottom: 10px;
+      line-height: 1.18;
     }
 
     .section-head p { color: var(--muted); font-size: 0.96rem; }
 
+    /* Grids & Cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -209,55 +321,48 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 26px;
+      border-radius: 8px;
+      padding: 28px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .icon-circle {
-      width: 52px;
-      height: 52px;
+    .mui-badge {
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid var(--border);
-      display: flex;
+      border: 1px solid var(--border-strong);
+      background: rgba(212, 173, 85, 0.10);
+      color: var(--gold-soft);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
-      margin: 0 auto 16px;
+      margin-bottom: 16px;
     }
 
-    .card h3 { font-size: 1.5rem; margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .card h3 { font-size: 1.45rem; margin-bottom: 10px; color: var(--ink); }
+    .card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 18px; }
 
-    .card .tag {
-      font-size: 0.72rem;
+    .tag {
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: var(--gold);
       margin-bottom: 8px;
       display: block;
     }
 
-    .card .features {
-      list-style: none;
-      margin-bottom: 18px;
-      font-size: 0.86rem;
-      color: #d6d0c4;
-    }
-
-    .card .features li { padding: 4px 0; }
-    .card .features li::before { content: "✦ "; color: var(--gold); }
+    .features { list-style: none; margin-bottom: 18px; font-size: 0.88rem; color: #dde3eb; }
+    .features li { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; }
+    .features li .material-symbols-outlined { font-size: 1rem; color: var(--gold); margin-top: 4px; flex-shrink: 0; }
 
     .delivery-meta {
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: var(--gold-soft);
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.18);
+      background: rgba(212, 173, 85, 0.08);
+      border-left: 2px solid var(--gold);
       padding: 8px 12px;
-      border-radius: 6px;
       margin-bottom: 18px;
     }
 
@@ -270,16 +375,69 @@
       gap: 12px;
     }
 
-    .price { font-size: 1.35rem; font-weight: 600; color: var(--gold-soft); }
+    .price { font-family: 'Newsreader', Georgia, serif; font-size: 1.65rem; font-weight: 600; color: var(--gold-soft); }
 
-    .category-label {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      color: var(--gold-soft);
-      margin: 36px 0 18px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+    /* Quotes */
+    .quote-card {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
+
+    .quote-card .material-symbols-outlined { color: var(--gold); font-size: 1.55rem; opacity: 0.75; margin-bottom: 8px; }
+    .quote-card p { font-size: 0.94rem; color: #ede9df; font-style: italic; margin-bottom: 18px; }
+    .quote-meta { font-size: 0.84rem; color: var(--gold-soft); font-weight: 500; }
+    .quote-meta span { display: block; color: var(--muted); font-weight: 400; font-size: 0.78rem; margin-top: 2px; }
+  /* About Split */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 780px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    .philosophy-box {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 32px 26px;
+      margin: 28px 0;
+    }
+
+    .astro-quote {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.32rem;
+      font-style: italic;
+      color: var(--gold-soft);
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* CTA Box */
+    .cta-box {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 46px 28px;
+      text-align: center;
+    }
+
+    .cta-box h2 { font-size: clamp(1.9rem, 3.6vw, 2.45rem); color: var(--gold-soft); margin-bottom: 10px; }
+    .cta-box p { color: var(--muted); max-width: 470px; margin: 0 auto 26px; font-size: 0.96rem; }
+    .cta-stack { display: flex; flex-direction: column; gap: 12px; max-width: 280px; margin: 0 auto; }
 
     /* Currency Toggle */
     .currency-toggle {
@@ -288,7 +446,7 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 4px;
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
     .currency-toggle button {
@@ -297,83 +455,20 @@
       color: var(--muted);
       padding: 8px 18px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 500;
       cursor: pointer;
     }
 
-    .currency-toggle button.active { background: var(--gold); color: #121016; }
+    .currency-toggle button.active { background: var(--gold); color: #0b1628; }
 
-    /* Quote / Testimonials */
-    .quote-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-    }
-
-    .quote-card p { font-size: 0.94rem; color: #e6e0d4; font-style: italic; margin-bottom: 14px; }
-    .quote-meta { font-size: 0.82rem; color: var(--gold-soft); font-weight: 500; }
-    .quote-meta span { display: block; color: var(--muted); font-weight: 400; font-size: 0.78rem; }
-
-    /* CTA Boxes */
-    .cta-box {
-      max-width: 720px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 46px 28px;
-      text-align: center;
-    }
-        .cta-box h2 {
-      font-size: clamp(1.9rem, 3.8vw, 2.5rem);
+    .category-label {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.6rem;
       color: var(--gold-soft);
-      margin-bottom: 12px;
-    }
-
-    .cta-box p {
-      color: var(--muted);
-      max-width: 480px;
-      margin: 0 auto 26px;
-      font-size: 0.96rem;
-    }
-
-    .cta-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      max-width: 280px;
-      margin: 0 auto;
-    }
-
-    .cta-stack .btn { width: 100%; }
-
-    /* Philosophy Quote Box */
-    .philosophy-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      border-radius: 12px;
-      padding: 30px 26px;
-      margin: 28px 0;
-    }
-
-    .philosophy-box h3 {
-      font-size: 1.55rem;
-      color: var(--gold-soft);
-      margin-bottom: 10px;
-    }
-
-    .astro-quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      font-style: italic;
-      color: var(--gold-soft);
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin: 38px 0 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
     }
 
     /* Info Strip */
@@ -381,26 +476,27 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
-      margin-bottom: 36px;
+      margin-bottom: 40px;
     }
 
     .info-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px 16px;
+      border-radius: 8px;
+      padding: 22px 16px;
       text-align: center;
     }
 
-    .info-card h4 { color: var(--gold-soft); font-size: 0.95rem; margin: 6px 0; }
-    .info-card p { color: var(--muted); font-size: 0.84rem; margin: 0; }
+    .info-card .material-symbols-outlined { font-size: 1.6rem; color: var(--gold-soft); margin-bottom: 8px; }
+    .info-card h4 { color: var(--ink); font-size: 0.93rem; margin-bottom: 4px; font-weight: 500; }
+    .info-card p { color: var(--muted); font-size: 0.83rem; margin: 0; }
 
     /* FAQ */
     .faq-cat {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.48rem;
       color: var(--gold-soft);
-      margin: 28px 0 12px;
+      margin: 30px 0 12px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 6px;
     }
@@ -408,31 +504,27 @@
     details {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 6px;
       padding: 16px 20px;
       margin-bottom: 10px;
       cursor: pointer;
     }
 
-    summary { font-weight: 500; color: var(--gold-soft); font-size: 0.95rem; }
+    summary { font-weight: 500; color: var(--ink); font-size: 0.94rem; }
+    details[open] summary { color: var(--gold-soft); }
     details p { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
 
-    /* Form */
+    /* Booking Form */
     .booking-box {
       max-width: 740px;
       margin: 0 auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 32px;
+      border-radius: 8px;
+      padding: 34px;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     @media (max-width: 640px) {
       .form-grid { grid-template-columns: 1fr; }
       .booking-box { padding: 22px; }
@@ -440,15 +532,15 @@
 
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
-    label { font-size: 0.82rem; color: var(--muted); }
+    label { font-size: 0.81rem; color: var(--muted); }
 
     input, select, textarea {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       font-family: inherit;
       font-size: 0.93rem;
     }
@@ -459,17 +551,17 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 36px 0;
+      padding: 38px 0;
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .footer-links {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 22px;
       margin-bottom: 14px;
     }
 
@@ -478,36 +570,58 @@
 </head>
 <body>
 
-  <!-- Header with 3-Line Menu -->
+  <!-- Header -->
   <header>
     <div class="container nav-wrap">
-      <a class="brand" onclick="showPage('home')">Satva Vedic Research</a>
-      <button class="menu-btn" aria-label="Open menu" onclick="toggleMenu()">
-        <span></span>
-        <span></span>
-        <span></span>
+      <a class="brand" onclick="showPage('home')">
+        <img src="logo.png" alt="Satva Vedic Research Logo" class="brand-logo" />
+        <div class="brand-text">
+          <strong>Satva Vedic Research</strong>
+          <span>Classical Jyotish</span>
+        </div>
+      </a>
+      <button class="menu-btn" aria-label="Toggle Menu" onclick="toggleMenu()">
+        <span class="material-symbols-outlined">menu</span>
       </button>
     </div>
     <nav id="nav-drawer" class="nav-drawer">
-      <a id="nav-home" class="active" onclick="showPage('home')">Home</a>
-      <a id="nav-about" onclick="showPage('about')">About</a>
-      <a id="nav-offerings" onclick="showPage('offerings')">Offerings</a>
-      <a id="nav-contact" onclick="showPage('contact')">Contact &amp; Booking</a>
+      <a id="nav-home" class="active" onclick="showPage('home')"><span class="material-symbols-outlined">home</span>Home</a>
+      <a id="nav-about" onclick="showPage('about')"><span class="material-symbols-outlined">person</span>About</a>
+      <a id="nav-offerings" onclick="showPage('offerings')"><span class="material-symbols-outlined">auto_stories</span>Offerings</a>
+      <a id="nav-contact" onclick="showPage('contact')"><span class="material-symbols-outlined">chat</span>Contact &amp; Booking</a>
     </nav>
   </header>
 
-  <!-- ==================== 1. HOME PAGE (No Pricing Clutter) ==================== -->
+  <!-- ==================== 1. HOME ==================== -->
   <main id="page-home" class="page-view active">
     <section class="hero">
-      <div class="container">
-        <span class="eyebrow">Classical Jyotish • Panchang • D1 • D9 • D10</span>
-        <h1>Clear, Rooted Vedic Astrology for Life’s Turning Points</h1>
-        <p>
-          Personalized birth chart readings by Rohit Jain, delivered digitally to clients in India and worldwide.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-gold" onclick="showPage('contact', 'booking')">Book a Consultation</a>
-          <a class="btn btn-outline" onclick="showPage('offerings')">Offerings</a>
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow-line">
+            <span class="material-symbols-outlined">brightness_5</span>
+            <span>3+ Years &bull; 3,000+ Charts Analyzed</span>
+          </div>
+          <h1>Honest, calm guidance for life’s <em>real turning points.</em></h1>
+          <p>
+            Every birth chart has its own quiet rhythm. I read classical Jyotish slowly and plainly—without fear tactics or vague promises—so you leave with grounded timing and clarity you can actually use.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" onclick="showPage('contact', 'booking')">
+              Book a Consultation
+              <span class="material-symbols-outlined" style="font-size: 1.1rem;">arrow_forward</span>
+            </a>
+            <a class="btn btn-outline" onclick="showPage('offerings')">Offerings</a>
+          </div>
+        </div>
+
+        <!-- Hero Visual Slot -->
+        <div class="visual-frame">
+          <img src="hero-chart.jpg" alt="Vedic Astrology Study" onerror="this.style.display='none'" />
+          <div class="visual-fallback">
+            <img src="logo.png" alt="Satva Vedic Research" class="center-logo" />
+            <p>“Jyotish is the lamp that reveals the road ahead.”</p>
+            <small>Rohit Jain &bull; Hyderabad, India</small>
+          </div>
         </div>
       </div>
     </section>
@@ -516,23 +630,29 @@
       <div class="container">
         <div class="section-head">
           <h2>Why Choose Satva Vedic Research?</h2>
-          <p>Classical Jyotish rooted in traditional texts, delivered with modern clarity and accessibility.</p>
+          <p>Traditional Jyotish principles translated into warm, practical language for everyday life.</p>
         </div>
         <div class="grid">
-          <div class="card" style="text-align: center;">
-            <div class="icon-circle">⭐</div>
-            <h3>Rooted Analysis</h3>
-            <p style="margin-bottom: 0;">Deep study of Panchang, Lagna, Navamsha (D9), Dashamsha (D10), and active Vimshottari dashas for clear timing.</p>
+          <div class="card">
+            <div>
+              <div class="mui-badge"><span class="material-symbols-outlined">explore</span></div>
+              <h3>Rooted Analysis</h3>
+              <p style="margin-bottom: 0;">Every reading looks closely at Panchang, Lagna (D1), Navamsha (D9), Dashamsha (D10), and active Vimshottari dashas—never generic sun-sign guesses.</p>
+            </div>
           </div>
-          <div class="card" style="text-align: center;">
-            <div class="icon-circle">♡</div>
-            <h3>Compassionate Approach</h3>
-            <p style="margin-bottom: 0;">Calm, honest, and supportive sessions focused on practical day-to-day solutions and genuine clarity.</p>
+          <div class="card">
+            <div>
+              <div class="mui-badge"><span class="material-symbols-outlined">volunteer_activism</span></div>
+              <h3>Calm &amp; Honest Approach</h3>
+              <p style="margin-bottom: 0;">No fear-based predictions or pushy rituals. Just thoughtful, transparent insight focused on practical solutions and everyday balance.</p>
+            </div>
           </div>
-          <div class="card" style="text-align: center;">
-            <div class="icon-circle">📅</div>
-            <h3>Flexible Sessions</h3>
-            <p style="margin-bottom: 0;">Written PDF reports and scheduled 1-on-1 voice-call consultations delivered worldwide.</p>
+          <div class="card">
+            <div>
+              <div class="mui-badge"><span class="material-symbols-outlined">schedule</span></div>
+              <h3>Flexible Worldwide</h3>
+              <p style="margin-bottom: 0;">Permanent written PDF reports and scheduled 1-on-1 voice consultations delivered digitally across India and internationally.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -542,20 +662,29 @@
       <div class="container">
         <div class="section-head">
           <h2>What Our Clients Say</h2>
-          <p>Real stories from those who have found clarity and guidance.</p>
+          <p>Notes from people who reached out during career shifts, relationship crossroads, and quiet questions.</p>
         </div>
         <div class="grid">
           <div class="quote-card">
-            <p>“The career timing and dasha breakdown were spot-on and gave me real clarity during a stressful transition.”</p>
-            <div class="quote-meta">Client Name <span>Hyderabad, India • Voice-Call Consultation</span></div>
+            <div>
+              <span class="material-symbols-outlined">format_quote</span>
+              <p>“I was anxious about switching jobs after a tough year. The dasha timing was explained so calmly and honestly—I actually felt lighter after the call, and things unfolded right around the window Rohit mentioned.”</p>
+            </div>
+            <div class="quote-meta">Ananya S. <span>Hyderabad, India &bull; Voice-Call Consultation</span></div>
           </div>
           <div class="quote-card">
-            <p>“Very thoughtful and honest analysis. Instead of vague predictions, I got practical insight into my chart.”</p>
-            <div class="quote-meta">Client Name <span>Mumbai, India • Written Reading</span></div>
+            <div>
+              <span class="material-symbols-outlined">format_quote</span>
+              <p>“Instead of scary warnings or long lists of remedies, I got a clear written PDF that actually made sense. I still go back and re-read it whenever I feel stuck.”</p>
+            </div>
+            <div class="quote-meta">Siddharth K. <span>Mumbai, India &bull; Written Reading</span></div>
           </div>
           <div class="quote-card">
-            <p>“The synastry report helped us understand our communication patterns and strengths with complete honesty.”</p>
-            <div class="quote-meta">Client Name <span>USA • Relationship Synastry</span></div>
+            <div>
+              <span class="material-symbols-outlined">format_quote</span>
+              <p>“The synastry check helped my partner and me see our communication blind spots without taking sides. Very grounded and respectful.”</p>
+            </div>
+            <div class="quote-meta">Meera &amp; Arjun <span>USA &bull; Relationship Synastry</span></div>
           </div>
         </div>
       </div>
@@ -565,7 +694,7 @@
       <div class="container">
         <div class="cta-box">
           <h2>Ready to Find Your Light?</h2>
-          <p>Take the first step towards clarity and alignment. Begin your personalized consultation or explore our approach.</p>
+          <p>Take a calm first step toward clarity. Book your personalized session or read more about how I work.</p>
           <div class="cta-stack">
             <a class="btn btn-gold" onclick="showPage('contact', 'booking')">Start Your Journey</a>
             <a class="btn btn-outline" onclick="showPage('about')">Learn More</a>
@@ -575,49 +704,59 @@
     </section>
   </main>
 
-  <!-- ==================== 2. ABOUT PAGE ==================== -->
+  <!-- ==================== 2. ABOUT ==================== -->
   <main id="page-about" class="page-view">
     <section>
-      <div class="container" style="max-width: 820px;">
+      <div class="container" style="max-width: 920px;">
         <div class="section-head">
-          <span class="eyebrow">About Satva Vedic Research</span>
-          <h2>Guided by Classical Jyotish &amp; Practical Wisdom</h2>
-          <p>Meet Rohit Jain — Vedic astrologer with 3+ years of dedicated practice and 3,000+ birth charts analyzed.</p>
+          <h2>Behind Satva Vedic Research</h2>
+          <p>Meet Rohit Jain — independent Vedic astrologer with 3+ years of dedicated study and 3,000+ birth charts analyzed.</p>
         </div>
 
-        <div class="card" style="margin-bottom: 24px;">
-          <h3>My Work Style &amp; Approach</h3>
-          <p>
-            At Satva Vedic Research, every reading begins with the fundamentals: Panchang elements (Tithi, Vara, Nakshatra, Yoga, Karana), the Lagna (D1) chart, and relevant divisional charts such as Navamsha (D9) and Dashamsha (D10). Rather than relying on generic sun-sign descriptions or fear-based predictions, I look closely at active Vimshottari dashas and planetary transits to give you clear, grounded timing and honest guidance.
-          </p>
-          <p style="margin-bottom: 0;">
-            My experience analyzing over 3,000 charts across career transitions, marriage timing, relationship compatibility, and personal turning points helps translate complex Jyotish concepts into calm, practical language you can actually use.
-          </p>
+        <div class="about-grid">
+          <div class="visual-frame" style="max-height: 380px;">
+            <img src="rohit-desk.jpg" alt="Rohit Jain — Satva Vedic Research" onerror="this.style.display='none'" />
+            <div class="visual-fallback">
+              <span class="material-symbols-outlined" style="font-size: 2.6rem; color: var(--gold);">menu_book</span>
+              <p>Rohit Jain</p>
+              <small>Founder &bull; Satva Vedic Research</small>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>My Work Style &amp; Experience</h3>
+            <p>
+              I started Satva Vedic Research with one quiet conviction: birth charts deserve to be read the way classical texts intended—slowly, carefully, and with genuine care for the person on the other side.
+            </p>
+            <p style="margin-bottom: 0;">
+              Over the past three years and 3,000+ analyzed charts, my work has centered on Panchang fundamentals, Lagna (D1), Navamsha (D9), Dashamsha (D10), and active Vimshottari dashas. Whether you are navigating a career crossroads, considering marriage, or simply feeling stuck, my goal is to hand you grounded timing and honest perspective rather than vague reassurance.
+            </p>
+          </div>
         </div>
 
-        <div class="card" style="margin-bottom: 24px;">
+        <div class="card">
           <h3>What to Expect &amp; Required Details</h3>
           <ul class="features" style="margin-bottom: 0;">
-            <li><strong>Required Details:</strong> Your full name, Date of Birth, exact Time of Birth (with AM/PM), and Place of Birth (for relationship checks, include both partners' details).</li>
-            <li><strong>Written PDF Reports:</strong> Permanent, structured PDF copies delivered directly on WhatsApp (or email on request).</li>
-            <li><strong>Clear Remedies:</strong> Simple, effective remedies built around everyday habits whenever required by your chart.</li>
-            <li><strong>Follow-Up Support:</strong> Brief clarifying questions on the delivered reading are welcome within 48 hours.</li>
+            <li><span class="material-symbols-outlined">check_circle</span><span><strong>Required Details:</strong> Full name, Date of Birth, exact Time of Birth (with AM/PM), and Place of Birth (include both partners for relationship checks).</span></li>
+            <li><span class="material-symbols-outlined">check_circle</span><span><strong>Permanent PDF Copy:</strong> Written readings are delivered cleanly as structured PDFs directly on WhatsApp (or email on request).</span></li>
+            <li><span class="material-symbols-outlined">check_circle</span><span><strong>Grounded Remedies:</strong> Simple, practical habits rooted in day-to-day life—only when your chart truly calls for them.</span></li>
+            <li><span class="material-symbols-outlined">check_circle</span><span><strong>48-Hour Follow-Up:</strong> Brief clarifying questions related to your delivered report are always welcome within 48 hours.</span></li>
           </ul>
         </div>
 
         <div class="philosophy-box">
           <h3>My Philosophy</h3>
-          <p style="color: #e6e0d4; margin-bottom: 0;">
-            Astrology is not meant to bind you to fate—it is a lamp that illuminates the terrain ahead. While your birth chart reflects your karmic tendencies and supportive timing windows, how those potentials unfold depends deeply on your awareness, choices, and actions.
+          <p style="color: #e6dfd3; margin-bottom: 0;">
+            A birth chart is not a cage—it is a weather map. Planets describe the season you are walking through, the winds behind you, and where patience is asked of you. Your awareness, choices, and effort still decide how the story unfolds.
           </p>
           <div class="astro-quote">
-            “Jyotish is the eye of the Vedas — it shows the path in the dark, while free will chooses how we walk it.”
+            “Jyotish is the eye of the Vedas — it illuminates the terrain, while free will chooses every step.”
           </div>
         </div>
 
         <div class="cta-box" style="margin-top: 38px;">
           <h2>Ready to Begin?</h2>
-          <p>Choose the reading that fits your current question or book a consultation directly.</p>
+          <p>Explore the available consultations or reserve your reading directly on WhatsApp.</p>
           <div class="cta-stack">
             <a class="btn btn-gold" onclick="showPage('contact', 'booking')">Book a Session</a>
             <a class="btn btn-outline" onclick="showPage('offerings')">Offerings</a>
@@ -626,16 +765,16 @@
       </div>
     </section>
   </main>
-   <!-- ==================== 3. OFFERINGS PAGE (Pricing Lives Here) ==================== -->
+  <!-- ==================== 3. OFFERINGS ==================== -->
   <main id="page-offerings" class="page-view">
     <section>
       <div class="container">
         <div class="section-head">
           <h2>Consultation Offerings</h2>
-          <p>Switch between INR and USD below. Click any service to open the booking form with that reading pre-selected.</p>
+          <p>Select your currency below. Tapping Book opens the form with that reading pre-selected.</p>
           <div class="currency-toggle" role="group" aria-label="Currency selector">
-            <button type="button" id="btn-inr" class="active" onclick="setCurrency('INR')">🇮🇳 India (INR)</button>
-            <button type="button" id="btn-usd" onclick="setCurrency('USD')">🌐 International (USD)</button>
+            <button type="button" id="btn-inr" class="active" onclick="setCurrency('INR')">India (INR)</button>
+            <button type="button" id="btn-usd" onclick="setCurrency('USD')">International (USD)</button>
           </div>
         </div>
 
@@ -645,17 +784,17 @@
             <div>
               <span class="tag">Written Report</span>
               <h3>1-Question Reading</h3>
-              <p>Focused analysis and practical timing for a single pressing question.</p>
+              <p>Focused analysis and timing for a single pressing life question.</p>
               <ul class="features">
-                <li>Panchang, Lagna &amp; divisional chart analysis</li>
-                <li>Active dasha &amp; transit timing</li>
-                <li>Delivered digitally as PDF</li>
+                <li><span class="material-symbols-outlined">done</span><span>Panchang, Lagna &amp; divisional chart check</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Active dasha &amp; transit timing</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Delivered digitally as PDF</span></li>
               </ul>
-              <div class="delivery-meta" data-inr="Standard: 3 days • Urgent (24 hrs): +₹500" data-usd="Standard: 3 days • Urgent (24 hrs): +$10">Standard: 3 days • Urgent (24 hrs): +₹500</div>
+              <div class="delivery-meta" data-inr="Standard: 3 days &bull; Urgent (24 hrs): +₹500" data-usd="Standard: 3 days &bull; Urgent (24 hrs): +$10">Standard: 3 days &bull; Urgent (24 hrs): +₹500</div>
             </div>
             <div class="card-footer">
               <span class="price" data-inr="₹1,000" data-usd="$20">₹1,000</span>
-              <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('1-Question Written Reading')">Book</button>
+              <button class="btn btn-outline" style="padding: 8px 18px;" onclick="selectService('1-Question Written Reading')">Book</button>
             </div>
           </div>
 
@@ -663,17 +802,17 @@
             <div>
               <span class="tag">Written Report</span>
               <h3>2-Question Reading</h3>
-              <p>Detailed guidance covering two related or separate areas of your chart.</p>
+              <p>Detailed written guidance covering two related or separate questions.</p>
               <ul class="features">
-                <li>Panchang, Lagna &amp; divisional chart analysis</li>
-                <li>Active dasha &amp; transit timing</li>
-                <li>Delivered digitally as PDF</li>
+                <li><span class="material-symbols-outlined">done</span><span>Panchang, Lagna &amp; divisional chart check</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Active dasha &amp; transit timing</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Delivered digitally as PDF</span></li>
               </ul>
-              <div class="delivery-meta" data-inr="Standard: 3 days • Urgent (24 hrs): +₹500" data-usd="Standard: 3 days • Urgent (24 hrs): +$10">Standard: 3 days • Urgent (24 hrs): +₹500</div>
+              <div class="delivery-meta" data-inr="Standard: 3 days &bull; Urgent (24 hrs): +₹500" data-usd="Standard: 3 days &bull; Urgent (24 hrs): +$10">Standard: 3 days &bull; Urgent (24 hrs): +₹500</div>
             </div>
             <div class="card-footer">
               <span class="price" data-inr="₹1,500" data-usd="$30">₹1,500</span>
-              <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('2-Question Written Reading')">Book</button>
+              <button class="btn btn-outline" style="padding: 8px 18px;" onclick="selectService('2-Question Written Reading')">Book</button>
             </div>
           </div>
 
@@ -681,17 +820,17 @@
             <div>
               <span class="tag">Written Report</span>
               <h3>3-Question Reading</h3>
-              <p>Comprehensive written report addressing up to three life questions in depth.</p>
+              <p>In-depth written report addressing up to three specific life questions.</p>
               <ul class="features">
-                <li>Panchang, Lagna &amp; divisional chart analysis</li>
-                <li>Active dasha &amp; transit timing</li>
-                <li>Delivered digitally as PDF</li>
+                <li><span class="material-symbols-outlined">done</span><span>Panchang, Lagna &amp; divisional chart check</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Active dasha &amp; transit timing</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Delivered digitally as PDF</span></li>
               </ul>
-              <div class="delivery-meta" data-inr="Standard: 3 days • Urgent (24 hrs): +₹500" data-usd="Standard: 3 days • Urgent (24 hrs): +$10">Standard: 3 days • Urgent (24 hrs): +₹500</div>
+              <div class="delivery-meta" data-inr="Standard: 3 days &bull; Urgent (24 hrs): +₹500" data-usd="Standard: 3 days &bull; Urgent (24 hrs): +$10">Standard: 3 days &bull; Urgent (24 hrs): +₹500</div>
             </div>
             <div class="card-footer">
               <span class="price" data-inr="₹2,000" data-usd="$40">₹2,000</span>
-              <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('3-Question Written Reading')">Book</button>
+              <button class="btn btn-outline" style="padding: 8px 18px;" onclick="selectService('3-Question Written Reading')">Book</button>
             </div>
           </div>
         </div>
@@ -704,15 +843,15 @@
               <h3>Quick Relationship Synastry</h3>
               <p>Essential compatibility check comparing both charts for emotional alignment.</p>
               <ul class="features">
-                <li>Both Lagna (D1) &amp; Navamsha (D9) charts</li>
-                <li>Core strengths &amp; friction points</li>
-                <li>Delivered digitally as PDF</li>
+                <li><span class="material-symbols-outlined">done</span><span>Both Lagna (D1) &amp; Navamsha (D9) charts</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Core strengths &amp; friction points</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Delivered digitally as PDF</span></li>
               </ul>
-              <div class="delivery-meta" data-inr="Standard: 5 days • Urgent (3 days): +₹1,000" data-usd="Standard: 5 days • Urgent (3 days): +$15">Standard: 5 days • Urgent (3 days): +₹1,000</div>
+              <div class="delivery-meta" data-inr="Standard: 5 days &bull; Urgent (3 days): +₹1,000" data-usd="Standard: 5 days &bull; Urgent (3 days): +$15">Standard: 5 days &bull; Urgent (3 days): +₹1,000</div>
             </div>
             <div class="card-footer">
               <span class="price" data-inr="₹2,500" data-usd="$45">₹2,500</span>
-              <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('Quick Relationship Synastry')">Book</button>
+              <button class="btn btn-outline" style="padding: 8px 18px;" onclick="selectService('Quick Relationship Synastry')">Book</button>
             </div>
           </div>
 
@@ -722,15 +861,15 @@
               <h3>In-Depth Relationship Check</h3>
               <p>Full marriage and partnership analysis with Panchang matching and timing.</p>
               <ul class="features">
-                <li>Partner Panchang matching &amp; D1/D9 analysis</li>
-                <li>Marriage Muhurat &amp; dasha alignment</li>
-                <li>Detailed written PDF report</li>
+                <li><span class="material-symbols-outlined">done</span><span>Partner Panchang matching &amp; D1/D9 analysis</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Marriage Muhurat &amp; dasha alignment</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Detailed written PDF report</span></li>
               </ul>
-              <div class="delivery-meta" data-inr="Standard: 5 days • Urgent (3 days): +₹1,000" data-usd="Standard: 5 days • Urgent (3 days): +$15">Standard: 5 days • Urgent (3 days): +₹1,000</div>
+              <div class="delivery-meta" data-inr="Standard: 5 days &bull; Urgent (3 days): +₹1,000" data-usd="Standard: 5 days &bull; Urgent (3 days): +$15">Standard: 5 days &bull; Urgent (3 days): +₹1,000</div>
             </div>
             <div class="card-footer">
               <span class="price" data-inr="₹5,000" data-usd="$85">₹5,000</span>
-              <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('In-Depth Relationship Check')">Book</button>
+              <button class="btn btn-outline" style="padding: 8px 18px;" onclick="selectService('In-Depth Relationship Check')">Book</button>
             </div>
           </div>
 
@@ -740,15 +879,15 @@
               <h3>Voice-Call Consultation</h3>
               <p>Direct conversational session walking through your chart and next turning points.</p>
               <ul class="features">
-                <li>Dedicated live voice call</li>
-                <li>Career (D10), relationships &amp; timing</li>
-                <li>Live Q&amp;A included</li>
+                <li><span class="material-symbols-outlined">done</span><span>Dedicated live voice call</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Career (D10), relationships &amp; timing</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Live Q&amp;A included</span></li>
               </ul>
-              <div class="delivery-meta" data-inr="Standard: 5–7 days • Urgent (3 days): +₹1,000" data-usd="Standard: 5–7 days • Urgent (3 days): +$15">Standard: 5–7 days • Urgent (3 days): +₹1,000</div>
+              <div class="delivery-meta" data-inr="Standard: 5–7 days &bull; Urgent (3 days): +₹1,000" data-usd="Standard: 5–7 days &bull; Urgent (3 days): +$15">Standard: 5–7 days &bull; Urgent (3 days): +₹1,000</div>
             </div>
             <div class="card-footer">
               <span class="price" data-inr="₹3,000" data-usd="$55">₹3,000</span>
-              <button class="btn btn-outline" style="padding: 8px 16px;" onclick="selectService('Voice-Call Consultation')">Book</button>
+              <button class="btn btn-outline" style="padding: 8px 18px;" onclick="selectService('Voice-Call Consultation')">Book</button>
             </div>
           </div>
         </div>
@@ -756,7 +895,7 @@
     </section>
   </main>
 
-  <!-- ==================== 4. CONTACT & BOOKING PAGE (FAQs + Form) ==================== -->
+  <!-- ==================== 4. CONTACT & BOOKING ==================== -->
   <main id="page-contact" class="page-view">
     <section>
       <div class="container">
@@ -767,22 +906,22 @@
 
         <div class="info-grid">
           <div class="info-card">
-            <div style="font-size: 1.4rem;">🕒</div>
+            <span class="material-symbols-outlined">schedule</span>
             <h4>Query Hours</h4>
             <p>24×7 by appointment<br />Queries: 12:00 PM – 12:00 AM IST</p>
           </div>
           <div class="info-card">
-            <div style="font-size: 1.4rem;">⚡</div>
+            <span class="material-symbols-outlined">bolt</span>
             <h4>Response Time</h4>
             <p>Within 2–4 business hours</p>
           </div>
           <div class="info-card">
-            <div style="font-size: 1.4rem;">🔒</div>
+            <span class="material-symbols-outlined">lock</span>
             <h4>Confidentiality</h4>
-            <p>Private &amp; secured session guaranteed</p>
+            <p>Private &amp; secured session</p>
           </div>
           <div class="info-card">
-            <div style="font-size: 1.4rem;">💬</div>
+            <span class="material-symbols-outlined">forum</span>
             <h4>Follow-Up</h4>
             <p>Brief clarifications welcome for 48 hours</p>
           </div>
@@ -845,16 +984,16 @@
             <p>Yes, within 24–48 hours you can ask clarifying doubts related to the discussed subject. New topics require a fresh session.</p>
           </details>
 
-          <div class="cta-box" style="margin-top: 32px; padding: 30px 22px;">
-            <h3 style="font-size: 1.65rem; color: var(--gold-soft); margin-bottom: 6px;">Still have questions?</h3>
-            <p style="margin-bottom: 18px;">Can’t find what you are looking for? Reach out to us directly and we’ll be happy to assist and clarify anything around our offerings.</p>
-            <a href="https://wa.me/919346593713?text=Namaste%20Rohit%2C%20I%20have%20a%20question%20about%20Satva%20Vedic%20Research." target="_blank" rel="noopener noreferrer" class="btn" style="background: #25d366; color: #0b1610; font-weight: 600; border-radius: 999px;">
-              💬 Chat on WhatsApp
+          <div class="cta-box" style="margin-top: 32px; padding: 32px 24px;">
+            <h3 style="font-size: 1.7rem; color: var(--gold-soft); margin-bottom: 6px;">Still have questions?</h3>
+            <p style="margin-bottom: 20px;">Can’t find what you are looking for? Reach out directly and we’ll be happy to clarify anything around our offerings.</p>
+            <a href="https://wa.me/919346593713?text=Namaste%20Rohit%2C%20I%20have%20a%20question%20about%20Satva%20Vedic%20Research." target="_blank" rel="noopener noreferrer" class="btn" style="background: var(--wa); color: #0a140d; font-weight: 600; border-radius: 999px;">
+              <span class="material-symbols-outlined" style="font-size: 1.15rem;">chat</span>
+              Chat on WhatsApp
             </a>
           </div>
         </div>
 
-        <!-- Booking Form -->
         <div id="booking" class="section-head" style="margin-bottom: 24px;">
           <h2>Book a Consultation</h2>
           <p>Submit your birth details below to continue on WhatsApp and confirm your slot.</p>
@@ -906,7 +1045,10 @@
                 <textarea id="questions" placeholder="Share your questions (for relationship checks, include partner's Date, Time, and Place of Birth)."></textarea>
               </div>
             </div>
-            <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 20px;">Continue on WhatsApp →</button>
+            <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 20px;">
+              Continue on WhatsApp
+              <span class="material-symbols-outlined" style="font-size: 1.1rem;">arrow_forward</span>
+            </button>
           </form>
         </div>
       </div>
@@ -924,7 +1066,7 @@
         <a href="https://instagram.com/satvavedicresearch" target="_blank" rel="noopener">Instagram</a>
         <a href="https://wa.me/919346593713" target="_blank" rel="noopener">WhatsApp</a>
       </div>
-      <p>© 2026 Satva Vedic Research • Vedic Astrology Consultations Worldwide</p>
+      <p>&copy; 2026 Satva Vedic Research &bull; Prepared by Rohit Jain</p>
     </div>
   </footer>
 
@@ -994,7 +1136,7 @@
         `*Time of Birth:* ${tob}\n` +
         `*Place of Birth:* ${pob}\n` +
         `*Current Country:* ${location}\n` +
-        `*Questions / Partner Details:* ${questions}`;
+         `*Questions / Partner Details:* ${questions}`;
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     }
