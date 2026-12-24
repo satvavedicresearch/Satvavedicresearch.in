@@ -966,7 +966,6 @@
       </div>
     </section>
   </main>
-
   <!-- ==================== 3. OFFERINGS ==================== -->
   <main id="page-offerings" class="page-view">
     <section>
@@ -984,13 +983,13 @@
         <div class="grid">
           <div class="card">
             <div>
-              <span class="tag">Annual Overview &bull; Limited</span>
-              <h3>Your 2027 Snapshot</h3>
-              <p>A concise single-question written overview highlighting the key themes, planetary shifts, and practical remedies to guide your 2027.</p>
+              <span class="tag">Written Report</span>
+              <h3>1-Question Reading</h3>
+              <p>Focused analysis and timing for a single pressing life question.</p>
               <ul class="features">
-                <li><span class="material-symbols-outlined">done</span><span>Core 2027 themes &amp; key transit/dasha shifts</span></li>
-                <li><span class="material-symbols-outlined">done</span><span>High-level predictions for the year ahead</span></li>
-                <li><span class="material-symbols-outlined">done</span><span>Practical, grounded remedies (PDF report)</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Panchang, Lagna &amp; divisional chart check</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Active dasha &amp; transit timing</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Delivered digitally as PDF</span></li>
               </ul>
               <div class="delivery-meta" data-inr="Standard: 3 business days (Mon–Sat) &bull; Urgent (24 hrs): +₹500" data-usd="Standard: 3 business days (Mon–Sat) &bull; Urgent (24 hrs): +$10">Standard: 3 business days (Mon–Sat) &bull; Urgent (24 hrs): +₹500</div>
               <p class="addon-note"><strong>Partner Chart Add-On:</strong> Including a partner's chart for comparative review is available for +₹500 (+$10).</p>
@@ -1036,6 +1035,25 @@
             <div class="card-footer">
               <span class="price" data-inr="₹2,000" data-usd="$40">₹2,000</span>
               <button class="btn btn-outline" style="padding: 8px 18px;" onclick="selectService('3-Question Written Reading')">Book</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="tag">Annual Overview &bull; Limited</span>
+              <h3>Your 2027 Snapshot</h3>
+              <p>A concise single-question written overview highlighting the key themes, planetary shifts, and practical remedies to guide your 2027.</p>
+              <ul class="features">
+                <li><span class="material-symbols-outlined">done</span><span>Core 2027 themes &amp; key transit/dasha shifts</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>High-level predictions for the year ahead</span></li>
+                <li><span class="material-symbols-outlined">done</span><span>Practical, grounded remedies (PDF report)</span></li>
+              </ul>
+              <div class="delivery-meta" data-inr="Standard: 3 business days (Mon–Sat) &bull; Urgent (24 hrs): +₹500" data-usd="Standard: 3 business days (Mon–Sat) &bull; Urgent (24 hrs): +$10">Standard: 3 business days (Mon–Sat) &bull; Urgent (24 hrs): +₹500</div>
+              <p class="addon-note"><strong>Partner Chart Add-On:</strong> Including a partner's chart for comparative review is available for +₹500 (+$10).</p>
+            </div>
+            <div class="card-footer">
+              <span class="price" data-inr="₹1,000" data-usd="$20">₹1,000</span>
+              <button class="btn btn-outline" style="padding: 8px 18px;" onclick="selectService('Your 2027 Snapshot')">Book</button>
             </div>
           </div>
         </div>
@@ -1266,8 +1284,7 @@
             </a>
           </div>
         </div>
-
-        <div id="booking" class="section-head" style="margin-bottom: 24px;">
+         <div id="booking" class="section-head" style="margin-bottom: 24px;">
           <h2>Book a Consultation</h2>
           <p>Submit your birth details below and tap Consult to continue on WhatsApp.</p>
         </div>
@@ -1276,7 +1293,7 @@
           <div class="price-summary-bar">
             <div>
               <small>Selected Consultation</small>
-              <strong id="summary-service">Your 2027 Snapshot</strong>
+              <strong id="summary-service">1-Question Written Reading</strong>
             </div>
             <span id="summary-price">₹1,000 / $20</span>
           </div>
@@ -1290,10 +1307,10 @@
               <div class="field">
                 <label for="service">Select Reading *</label>
                 <select id="service" required onchange="updatePriceSummary()">
-                  <option value="Your 2027 Snapshot">Your 2027 Snapshot</option>
                   <option value="1-Question Written Reading">1-Question Written Reading</option>
                   <option value="2-Question Written Reading">2-Question Written Reading</option>
                   <option value="3-Question Written Reading">3-Question Written Reading</option>
+                  <option value="Your 2027 Snapshot">Your 2027 Snapshot</option>
                   <option value="Quick Relationship Synastry">Quick Relationship Synastry</option>
                   <option value="In-Depth Relationship Check">In-Depth Relationship Check</option>
                   <option value="Voice-Call Consultation">Voice-Call Consultation (30–45 mins)</option>
@@ -1365,10 +1382,10 @@
     let currentCurrency = "INR";
 
     const SERVICE_PRICES = {
-      "Your 2027 Snapshot": "₹1,000 / $20",
       "1-Question Written Reading": "₹1,000 / $20",
       "2-Question Written Reading": "₹1,500 / $30",
       "3-Question Written Reading": "₹2,000 / $40",
+      "Your 2027 Snapshot": "₹1,000 / $20",
       "Quick Relationship Synastry": "₹3,000 / $55",
       "In-Depth Relationship Check": "₹5,000 / $85",
       "Voice-Call Consultation": "₹3,000 / $55"
